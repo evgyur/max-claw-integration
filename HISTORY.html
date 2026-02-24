@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>История создания MAX интеграции</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  --primary: #6366f1;
+  --primary-glow: rgba(99, 102, 241, 0.3);
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 2rem;
+  background-image: 
+    radial-gradient(ellipse at top, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.card code {
+  background: rgba(0,0,0,0.3);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9em;
+  color: #f472b6;
+}
+
+.card pre {
+  background: rgba(0,0,0,0.4);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  margin: 1rem 0;
+}
+
+.card pre code {
+  background: none;
+  padding: 0;
+  color: #a5f3fc;
+}
+
+.highlight {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.emoji {
+  font-size: 1.5rem;
+}
+
+.timeline {
+  border-left: 2px solid var(--primary);
+  padding-left: 1.5rem;
+  margin-left: 0.5rem;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.85rem;
+  top: 0.5rem;
+  width: 12px;
+  height: 12px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.result-item {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  padding: 0.8rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.authors {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+
+.author {
+  text-align: center;
+}
+
+.author-avatar {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.author-name {
+  font-weight: 600;
+}
+
+.author-role {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-muted);
+}
+
+footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🇷🇺 MAX → OpenClaw</h1>
+<p class="subtitle">Или как мы потратили ночь на то, чтобы российский мессенджер заговорил с AI</p>
+
+<div class="card">
+  <h2><span class="emoji">🎬</span> Пролог: "Молчит"</h2>
+  <p>24 февраля 2026, ночь. Chip пишет одно слово: <strong>"Молчит"</strong>.</p>
+  <p>MAX бот не отвечает. Казалось бы — что может пойти не так с простым long polling?</p>
+  <p>Спойлер: <span class="highlight">всё</span>.</p>
+</div>
+
+<div class="card">
+  <h2><span class="emoji">🔍</span> Путь к решению</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <strong>Акт 1: Археологические раскопки</strong>
+      <p>Сообщения приходят, но агент падает с ошибкой <code>No tool call found</code>. Битая сессия с призраком функции!</p>
+    </div>
+    <div class="timeline-item">
+      <strong>Акт 2: Сессионная терапия</strong>
+      <p>MAX использовал общую сессию с Telegram. 1607 строк истории и один сломанный tool call.</p>
+      <pre><code>route = { ...route, sessionKey: `agent:main:max:${senderId}` };</code></pre>
+      <p>Три строчки кода. Три часа дебага.</p>
+    </div>
+    <div class="timeline-item">
+      <strong>Акт 3: Deliver vs Send</strong>
+      <p>Dispatcher ожидает <code>deliver</code>, а я написал <code>send</code>. Одно слово!</p>
+    </div>
+    <div class="timeline-item">
+      <strong>Акт 4: Модельный бизнес</strong>
+      <p><code>kimi-coding</code> решила подумать... и открыть браузер на headless сервере. Переключились на <code>mmfast</code>.</p>
+    </div>
+    <div class="timeline-item">
+      <strong>Акт 5: Markdown → HTML</strong>
+      <p>MAX не понимает Markdown. Регулярки в 2 часа ночи — отдельное удовольствие.</p>
+    </div>
+    <div class="timeline-item">
+      <strong>Акт 6: Секретная операция</strong>
+      <p>"Там нет секретов?" — <code>grep</code> нашёл токен. Удалили репо. Создали заново. 🙈</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="emoji">✅</span> Что работает</h2>
+  <div class="result-grid">
+    <div class="result-item">✅ Long polling</div>
+    <div class="result-item">✅ Отдельные сессии</div>
+    <div class="result-item">✅ AI отвечает</div>
+    <div class="result-item">✅ MD → HTML</div>
+    <div class="result-item">✅ Выбор модели</div>
+    <div class="result-item">✅ Документация RU</div>
+    <div class="result-item">✅ Без секретов</div>
+    <div class="result-item">✅ MIT лицензия</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="emoji">📊</span> Статистика</h2>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value">~4ч</div>
+      <div class="stat-label">Ночного кодинга</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">300</div>
+      <div class="stat-label">Строк кода</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">∞</div>
+      <div class="stat-label">Кофе</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">1</div>
+      <div class="stat-label">Работающий плагин</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="emoji">👥</span> Авторы</h2>
+  <div class="authors">
+    <div class="author">
+      <div class="author-avatar">🧑‍💻</div>
+      <div class="author-name">Chip</div>
+      <div class="author-role">Идея, тестирование, терпение</div>
+    </div>
+    <div class="author">
+      <div class="author-avatar">🦊</div>
+      <div class="author-name">Claw</div>
+      <div class="author-role">Код, дебаг, драматизация</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>25 февраля 2026</p>
+  <p><a href="https://github.com/evgyur/max-claw-integration">github.com/evgyur/max-claw-integration</a></p>
+</footer>
+
+</div>
+</body>
+</html>
