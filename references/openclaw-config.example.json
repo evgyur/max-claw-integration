@@ -1,0 +1,21 @@
+{
+  "channels": {
+    "max": {
+      "accounts": {
+        "default": {
+          "enabled": true,
+          "apiBaseUrl": "https://platform-api.max.ru",
+          "apiToken": "${MAX_API_TOKEN}",
+          "authMode": "raw",
+          "webhookSecret": "${MAX_WEBHOOK_SECRET}",
+          "sendPath": "/messages",
+          "updatesPath": "/updates",
+          "requestTimeoutMs": 15000,
+          "retryMaxAttempts": 4,
+          "retryBaseDelayMs": 400,
+          "defaultFormat": "markdown"
+        }
+      }
+    }
+  }
+}

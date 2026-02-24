@@ -1,0 +1,11 @@
+{
+  "name": "@openclaw/max",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OpenClaw MAX messenger channel plugin",
+  "type": "module",
+  "openclaw": {
+    "id": "max",
+    "extensions": ["./index.js"]
+  }
+}
